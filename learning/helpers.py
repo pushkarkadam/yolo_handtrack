@@ -719,3 +719,34 @@ def generate_boxplot(
 
     plt.tight_layout()
     plt.show()
+
+def quant_eval(df, cols=['E_psi','E_tx','E_ty',	'E_s']):
+    """Evaluates quantative results.
+
+    Parameters
+    ----------
+    df: pandas.DataFrame
+        A pandas data frame object.
+    cols: list
+        A list of columns from which the data is extracted.
+    
+    """
+
+    data = []
+    
+    for val in cols:
+        # mean
+        val_mean = np.mean(df[val])
+        
+        # median
+        val_median = np.median(df[val])
+        
+        # std deviation
+        val_sd = np.std(df[val])
+
+        # adding to the data
+        data.append([val, val_mean, val_median, val_sd])
+
+    quant_df = pd.DataFrame(data, columns=['Error_type', 'mean', 'median', 'std_dev'])
+
+    return quant_df
